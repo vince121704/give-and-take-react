@@ -6,8 +6,9 @@ export default function Footer() {
           <strong className="text-[#0b3a6e]">Give &amp; Take</strong> · Asia
           Pacific College
         </p>
-        <p>WEBPROG · Vince Lacuesta · Classroom prototype</p>
+        <p>WEBPROG · Vince Lacuesta</p>
       </div>
     </footer>
   );
 }
+
