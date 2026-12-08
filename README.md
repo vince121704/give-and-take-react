@@ -1,71 +1,89 @@
-# Give & Take — APC Peer Tutoring
+# Give & Take
 
-WEBPROG take-home activity · Vince Lacuesta
+A peer tutoring website for Asia Pacific College students, rebuilt from my USERDES Bootstrap project using React, Vite, and Tailwind CSS for Web Programming.
 
-A React + Vite and Tailwind CSS rebuild of the supplied USERDES Bootstrap prototype. The APC navy/gold palette, campus image, logo, tutoring copy, and three sample tutors come from the original ZIP.
+The idea is simple: students can find someone who understands a subject they need help with, check their profile, and request a tutoring session. This version keeps the APC colors and campus images from the original design.
 
-## Run locally
+## Features
 
-Requires Node.js 22.12+ or a supported newer version and npm.
+- Search tutors by name or subject and filter them by department
+- Save tutors to a shortlist
+- View tutor subjects, rates, and availability
+- Request a session with a date, time, and preferred meeting mode
+- View and cancel session requests
+- Use the site on desktop or mobile
 
-```sh
-npm install
-npm run dev
-```
+Saved tutors and session requests stay available after refreshing through localStorage.
 
-```sh
-npm run build
-npm run preview
-npm run lint
-```
+## Running the project
 
-## Assignment requirements
+Install Node.js 22.12 or newer, then run:
 
-- Vite React scaffold created with `npm create vite@latest ... -- --template react`.
-- Tailwind CSS installed with `@tailwindcss/vite`; responsive utilities used throughout.
-- Reusable components in `src/components/`: Navbar, Hero, TutorCard, BookingForm, Footer.
-- Destructured props deliver tutor objects, state values, and callbacks from parent to child.
-- `src/data/tutors.js` holds arrays of objects. Tutors, subjects, departments, steps, and sessions render with `.map()` and stable unique keys.
-- `App.jsx` owns shared saved tutor IDs, filters, selected tutor, and sessions (lifting state up).
-- Controlled search and school filters update tutor results immediately, including an empty state.
-- Bookmark buttons toggle saved tutors; Navbar counts and Saved Tutors use the same state.
-- Controlled booking form validates required fields, email, and future date/time before creating a pending request.
-- Session cancellation updates the request state. Mobile navigation has its own `useState` toggle.
-- Saved tutors and requests persist in localStorage with safe fallback for unavailable storage.
-- Git ignores `node_modules/` and `dist/`. All commits use `assignment/react-tailwind`; no commits are made to main.
-
-## Scope
-
-This classroom prototype implements the core browse → profile → request → session management flow. Accounts, messaging, tutor registration, and tutor-side approvals from the source prototype are not implemented. There is no backend, authentication, payment, or real message delivery. Names, rates, ratings, and review counts are sample data carried over from the original. Do not enter sensitive information. Browser storage is local to this browser and device.
-
-## Verify manually
-
-1. Find Tutors: search Programming; only Marco appears. Choose Engineering to see no matches. Clear filters to restore all three.
-2. Save Ana; open Saved Tutors; reload to confirm persistence, then unsave her.
-3. View a profile and request a session with blank fields to see validation. Enter a valid future session and confirm it appears in My Sessions.
-4. Cancel the request and reload to confirm its cancelled status persists.
-5. At a phone width, open/close Menu and follow a navigation link. Check that the page has no horizontal overflow.
-
-## References
-
-- [W3Schools React tutorial](https://www.w3schools.com/react/) — components, props, lists, events, and state.
-- [Vite guide](https://vite.dev/guide/)
-- [Tailwind Vite installation](https://tailwindcss.com/docs/installation/using-vite)
-- Original design/assets: `Userdes Bootstrap.zip`, supplied for this assignment.
-
-## GitHub submission
-
-Repository: https://github.com/vince121704/give-and-take-react
-
-Branch: `assignment/react-tailwind`
-
-```sh
+```bash
 git clone --branch assignment/react-tailwind https://github.com/vince121704/give-and-take-react.git
 cd give-and-take-react
 npm install
 npm run dev
 ```
 
-## Automated browser check
+Open the local address shown in the terminal.
 
-With the dev server running, install a Playwright browser with `npx playwright install chromium`, then run `npm test`. Alternatively, set `BROWSER_EXECUTABLE` to an installed Chromium browser path. Checks cover filtering, empty results, bookmarks, validation, booking, cancellation, persistence, mobile navigation, overflow, and browser errors.
+To build and preview the production version:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Project structure
+
+```text
+src/
+├── components/
+│   ├── Navbar.jsx
+│   ├── Hero.jsx
+│   ├── TutorCard.jsx
+│   ├── BookingForm.jsx
+│   └── Footer.jsx
+├── data/
+│   └── tutors.js
+├── App.jsx
+├── index.css
+└── main.jsx
+```
+
+`App.jsx` holds the shared state for filters, saved tutors, and sessions. It passes data and event handlers to the components through props. Tutor profiles are stored in an array of objects and displayed using `.map()`.
+
+The booking form uses controlled inputs and checks for missing fields, invalid email addresses, and dates or times that have already passed. The mobile menu and bookmark buttons also use `useState`.
+
+## Trying it out
+
+Search for **Programming** to find Marco, or filter by **School of Engineering** to find Ana. Save a tutor, open **Saved Tutors**, and refresh the page to check that the shortlist is still there.
+
+To try booking, open a tutor's profile and submit the form. An empty form should show a validation message. A valid future session should appear under **My Sessions**, where it can also be cancelled.
+
+## Current limitations
+
+This is a frontend class project with sample tutor profiles. Booking requests are stored in the current browser only; they are not sent to real tutors. Login, messaging, payments, and tutor-side approvals are not connected to a backend.
+
+## Checks
+
+```bash
+npm run lint
+```
+
+For the browser checks, keep the development server running in another terminal:
+
+```bash
+npx playwright install chromium
+npm test
+```
+
+The checks cover search, filtering, bookmarks, booking validation, cancellation, saved state, and the mobile menu. An installed Chromium browser can also be used by setting `BROWSER_EXECUTABLE` to its executable path.
+
+## References
+
+- [W3Schools React Tutorial](https://www.w3schools.com/react/) — class study reference
+- [Vite](https://vite.dev/guide/)
+- [Tailwind CSS](https://tailwindcss.com/docs/installation/using-vite)
+- Original layout, tutor data, and images from my USERDES Bootstrap project
