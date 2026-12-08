@@ -1,6 +1,46 @@
-export const schools = ['School of Engineering', 'School of Architecture', 'School of Computing and Information Technologies', 'School of Management', 'Senior High School', 'School of Multimedia Arts']
+export const schools = [
+  "School of Engineering",
+  "School of Architecture",
+  "School of Computing and Information Technologies",
+  "School of Management",
+  "Senior High School",
+  "School of Multimedia Arts",
+];
 export const tutors = [
- { id: 1, name: 'Ana Reyes', school: schools[0], subjects: ['Mathematics', 'Physics', 'Engineering Drawing'], rate: 150, rating: 4.8, reviewCount: 24, bio: 'Hi! I am a 3rd year Civil Engineering student. I have been tutoring since high school and love helping others understand difficult Math and Physics concepts.', availability: 'Weekdays after 5PM, Weekends anytime', color: '#c8d8e8' },
- { id: 2, name: 'Marco Santos', school: schools[2], subjects: ['Programming', 'Data Structures', 'Web Development'], rate: 200, rating: 4.9, reviewCount: 31, bio: 'CS student here! I specialize in Python, Java, and web development.', availability: 'Monday to Friday 6PM–9PM, Saturday mornings', color: '#c8e8c8' },
- { id: 3, name: 'Bianca Lim', school: schools[3], subjects: ['Accounting', 'Business Math', 'Economics'], rate: 180, rating: 4.7, reviewCount: 18, bio: 'Accountancy student willing to tutor business and management subjects.', availability: 'Weekends only, 10AM to 5PM', color: '#e8c8d8' }
-]
+  {
+    id: 1,
+    name: "Ana Reyes",
+    school: schools[0],
+    subjects: ["Mathematics", "Physics", "Engineering Drawing"],
+    rate: 150,
+    rating: 4.8,
+    reviewCount: 24,
+    bio: "Hi! I am a 3rd year Civil Engineering student. I have been tutoring since high school and love helping others understand difficult Math and Physics concepts.",
+    availability: "Weekdays after 5PM, Weekends anytime",
+    color: "#c8d8e8",
+  },
+  {
+    id: 2,
+    name: "Marco Santos",
+    school: schools[2],
+    subjects: ["Programming", "Data Structures", "Web Development"],
+    rate: 200,
+    rating: 4.9,
+    reviewCount: 31,
+    bio: "CS student here! I specialize in Python, Java, and web development.",
+    availability: "Monday to Friday 6PM–9PM, Saturday mornings",
+    color: "#c8e8c8",
+  },
+  {
+    id: 3,
+    name: "Bianca Lim",
+    school: schools[3],
+    subjects: ["Accounting", "Business Math", "Economics"],
+    rate: 180,
+    rating: 4.7,
+    reviewCount: 18,
+    bio: "Accountancy student willing to tutor business and management subjects.",
+    availability: "Weekends only, 10AM to 5PM",
+    color: "#e8c8d8",
+  },
+];
