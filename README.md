@@ -1,5 +1,7 @@
 # Give & Take
 
+[Open the website](https://vince121704.github.io/give-and-take-react/)
+
 A peer tutoring website for Asia Pacific College students, rebuilt from my USERDES Bootstrap project using React, Vite, and Tailwind CSS for Web Programming.
 
 The idea is simple: students can find someone who understands a subject they need help with, check their profile, and request a tutoring session. This version keeps the APC colors and campus images from the original design.
@@ -87,3 +89,4 @@ The checks cover search, filtering, bookmarks, booking validation, cancellation,
 - [Vite](https://vite.dev/guide/)
 - [Tailwind CSS](https://tailwindcss.com/docs/installation/using-vite)
 - Original layout, tutor data, and images from my USERDES Bootstrap project
+
